@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: fastq_align_cellrangermulti
+description: Build or reuse references and quantify single-cell reads with Cell Ranger multi.
+keywords:
+  - alignment
+  - single-cell
+  - quantification
+  - cellrangermulti
+components:
+  - cellranger/mkgtf
+  - cellranger/mkref
+  - cellranger/mkvdjref
+  - cellranger/multi
+input:
+  - ch_samples:
+      description: Sample records [ val(meta), val(libraries), val(files) ]. The libraries map accepts gex, vdj,
+        vdj_t, vdj_t_gd, vdj_b, ab, beam, cmo and crispr. Each entry is [ val(library_meta), path(reads), val(options)
+        ]. Missing modalities are omitted. The files map accepts gex_frna_probeset, gex_targetpanel, vdj_primer_index,
+        fb_reference, beam_antigen_panel, beam_control_panel, cmo_reference, cmo_barcodes, cmo_barcode_assignment,
+        frna_sampleinfo, ocm_barcodes. Barcode and sample CSV files must already be split per sample. Each record
+        keeps these files paired with its libraries.
+  - fasta:
+      description: Reference FASTA tuple [ val(meta), path(fasta) ], or [] when an existing reference is supplied.
+  - gtf:
+      description: Reference annotation tuple [ val(meta), path(gtf) ], or [] when an existing reference is supplied.
+  - reference:
+      description: Existing reference tuple [ val(meta), path(reference) ], as a value or singleton channel. Use
+        [] to filter the GTF and build a reference.
+  - vdj_reference:
+      description: Existing VDJ reference directory, or [].
+  - build_vdj_reference:
+      description: Build a VDJ reference from the FASTA and filtered GTF when true. Mutually exclusive with vdj_reference.
+  - reference_name:
+      description: GEX reference name. For Flex data, use the genome version of the probe set.
+  - skip_renaming:
+      description: Preserve FASTQ names when true. Otherwise rename to the Cell Ranger convention.
+output:
+  - outs:
+      description: "Cell Ranger output files. Structure: [ val(meta), path(outs) ]."
+  - matrices_raw:
+      description: "Raw matrix files with input_type set to raw. Structure: [ val(meta), path(matrices) ]."
+  - matrices_filtered:
+      description: "Filtered matrix files with input_type set to filtered. Structure: [ val(meta), path(matrices)
+        ]."
+  - reference:
+      description: "Reused or generated reference. Structure: [ val(meta), path(reference) ]."
+  - config:
+      description: "Generated multi configuration. Structure: [ val(meta), path(config) ]."
+  - vdj_reference:
+      description: Reused or generated VDJ reference directory, or [].
+authors:
+  - "@atrigila"
+maintainers:
+  - "@atrigila"

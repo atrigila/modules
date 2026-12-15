@@ -1,0 +1,417 @@
+{
+    "human - gex - existing reference - stub": {
+        "content": [
+            {
+                "config": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "cellranger_multi_config.csv"
+                    ]
+                ],
+                "matrices_filtered": [
+                    
+                ],
+                "matrices_raw": [
+                    
+                ],
+                "outs": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "fake_file.txt"
+                    ]
+                ],
+                "reference": [
+                    [
+                        {
+                            "id": "human"
+                        },
+                        [
+                            "empty_file"
+                        ]
+                    ]
+                ],
+                "vdj_reference": [
+                    [
+                        
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T13:45:48.843914656",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
+    "human - gex - build reference": {
+        "content": [
+            {
+                "config": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "cellranger_multi_config.csv"
+                    ]
+                ],
+                "matrices_filtered": [
+                    [
+                        {
+                            "id": "test",
+                            "input_type": "filtered",
+                            "single_end": false
+                        },
+                        [
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz:md5,7f05863a60b0ef33073ca1833f27c497",
+                            "matrix.mtx.gz:md5,06d68a8d5c85968fffb2be3a51bc9569"
+                        ]
+                    ]
+                ],
+                "matrices_raw": [
+                    [
+                        {
+                            "id": "test",
+                            "input_type": "raw",
+                            "single_end": false
+                        },
+                        [
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz:md5,7f05863a60b0ef33073ca1833f27c497",
+                            "matrix.mtx.gz:md5,774e478b111174e6ca5374d1caf82212"
+                        ]
+                    ]
+                ],
+                "outs": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        [
+                            "config.csv",
+                            "filtered_feature_bc_matrix.h5",
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz",
+                            "matrix.mtx.gz",
+                            "metrics_summary.csv",
+                            "sample_filtered_barcodes.csv",
+                            "sample_filtered_feature_bc_matrix.h5",
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz",
+                            "matrix.mtx.gz",
+                            "sample_molecule_info.h5",
+                            "sample_raw_feature_bc_matrix.h5",
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz",
+                            "matrix.mtx.gz",
+                            "web_summary.html",
+                            "qc_library_metrics.csv",
+                            "qc_report.html",
+                            "qc_sample_metrics.csv",
+                            "raw_feature_bc_matrix.h5",
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz",
+                            "matrix.mtx.gz",
+                            "raw_molecule_info.h5"
+                        ]
+                    ]
+                ],
+                "reference": [
+                    [
+                        {
+                            "id": "human"
+                        },
+                        [
+                            [
+                                "genome.fa",
+                                "genome.fa.fai"
+                            ],
+                            [
+                                "genes.gtf.gz"
+                            ],
+                            "reference.json",
+                            [
+                                "Genome",
+                                "SA",
+                                "SAindex",
+                                "chrLength.txt",
+                                "chrName.txt",
+                                "chrNameLength.txt",
+                                "chrStart.txt",
+                                "exonGeTrInfo.tab",
+                                "exonInfo.tab",
+                                "geneInfo.tab",
+                                "genomeParameters.txt",
+                                "sjdbInfo.txt",
+                                "sjdbList.fromGTF.out.tab",
+                                "sjdbList.out.tab",
+                                "transcriptInfo.tab"
+                            ]
+                        ]
+                    ]
+                ],
+                "vdj_reference": [
+                    [
+                        
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T13:43:59.965776081",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
+    "human - gex - two samples - VDJ reference - stub": {
+        "content": [
+            {
+                "config": [
+                    [
+                        {
+                            "batch": "batch_a",
+                            "id": "sample_a",
+                            "single_end": false
+                        },
+                        "cellranger_multi_config.csv"
+                    ],
+                    [
+                        {
+                            "batch": "batch_b",
+                            "id": "sample_b",
+                            "single_end": false
+                        },
+                        "cellranger_multi_config.csv"
+                    ]
+                ],
+                "matrices_filtered": [
+                    
+                ],
+                "matrices_raw": [
+                    
+                ],
+                "outs": [
+                    [
+                        {
+                            "batch": "batch_a",
+                            "id": "sample_a",
+                            "single_end": false
+                        },
+                        "fake_file.txt"
+                    ],
+                    [
+                        {
+                            "batch": "batch_b",
+                            "id": "sample_b",
+                            "single_end": false
+                        },
+                        "fake_file.txt"
+                    ]
+                ],
+                "reference": [
+                    [
+                        {
+                            "id": "human"
+                        },
+                        [
+                            "empty_file"
+                        ]
+                    ]
+                ],
+                "vdj_reference": [
+                    [
+                        [
+                            "regions.fa"
+                        ],
+                        "reference.json"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T13:45:59.992566184",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
+    "human - gex - build reference - stub": {
+        "content": [
+            {
+                "config": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "cellranger_multi_config.csv"
+                    ]
+                ],
+                "matrices_filtered": [
+                    
+                ],
+                "matrices_raw": [
+                    
+                ],
+                "outs": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "fake_file.txt"
+                    ]
+                ],
+                "reference": [
+                    [
+                        {
+                            "id": "human"
+                        },
+                        [
+                            "empty_file"
+                        ]
+                    ]
+                ],
+                "vdj_reference": [
+                    [
+                        
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T13:45:40.046474029",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
+    "human - gex - existing reference": {
+        "content": [
+            {
+                "config": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "cellranger_multi_config.csv"
+                    ]
+                ],
+                "matrices_filtered": [
+                    [
+                        {
+                            "id": "test",
+                            "input_type": "filtered",
+                            "single_end": false
+                        },
+                        [
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz:md5,7f05863a60b0ef33073ca1833f27c497",
+                            "matrix.mtx.gz:md5,06d68a8d5c85968fffb2be3a51bc9569"
+                        ]
+                    ]
+                ],
+                "matrices_raw": [
+                    [
+                        {
+                            "id": "test",
+                            "input_type": "raw",
+                            "single_end": false
+                        },
+                        [
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz:md5,7f05863a60b0ef33073ca1833f27c497",
+                            "matrix.mtx.gz:md5,774e478b111174e6ca5374d1caf82212"
+                        ]
+                    ]
+                ],
+                "outs": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        [
+                            "config.csv",
+                            "filtered_feature_bc_matrix.h5",
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz",
+                            "matrix.mtx.gz",
+                            "metrics_summary.csv",
+                            "sample_filtered_barcodes.csv",
+                            "sample_filtered_feature_bc_matrix.h5",
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz",
+                            "matrix.mtx.gz",
+                            "sample_molecule_info.h5",
+                            "sample_raw_feature_bc_matrix.h5",
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz",
+                            "matrix.mtx.gz",
+                            "web_summary.html",
+                            "qc_library_metrics.csv",
+                            "qc_report.html",
+                            "qc_sample_metrics.csv",
+                            "raw_feature_bc_matrix.h5",
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz",
+                            "matrix.mtx.gz",
+                            "raw_molecule_info.h5"
+                        ]
+                    ]
+                ],
+                "reference": [
+                    [
+                        {
+                            "id": "human"
+                        },
+                        [
+                            [
+                                "genome.fa",
+                                "genome.fa.fai"
+                            ],
+                            [
+                                "genes.gtf.gz"
+                            ],
+                            "reference.json",
+                            [
+                                "Genome",
+                                "SA",
+                                "SAindex",
+                                "chrLength.txt",
+                                "chrName.txt",
+                                "chrNameLength.txt",
+                                "chrStart.txt",
+                                "exonGeTrInfo.tab",
+                                "exonInfo.tab",
+                                "geneInfo.tab",
+                                "genomeParameters.txt",
+                                "sjdbInfo.txt",
+                                "sjdbList.fromGTF.out.tab",
+                                "sjdbList.out.tab",
+                                "transcriptInfo.tab"
+                            ]
+                        ]
+                    ]
+                ],
+                "vdj_reference": [
+                    [
+                        
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T13:45:30.823643624",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    }
+}
