@@ -1,0 +1,534 @@
+{
+    "mouse - multiome - existing reference - stub": {
+        "content": [
+            {
+                "libraries": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test_lib.csv"
+                    ]
+                ],
+                "matrices_filtered": [
+                    [
+                        {
+                            "id": "test",
+                            "input_type": "filtered",
+                            "single_end": false
+                        },
+                        [
+                            
+                        ]
+                    ]
+                ],
+                "matrices_raw": [
+                    [
+                        {
+                            "id": "test",
+                            "input_type": "raw",
+                            "single_end": false
+                        },
+                        [
+                            
+                        ]
+                    ]
+                ],
+                "outs": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "fake_file.txt"
+                    ]
+                ],
+                "reference": [
+                    [
+                        {
+                            "id": "mouse"
+                        },
+                        [
+                            [
+                                "mouse_reference.fa.",
+                                "mouse_reference.fa.amb",
+                                "mouse_reference.fa.ann",
+                                "mouse_reference.fa.bwt",
+                                "mouse_reference.fa.fai",
+                                "mouse_reference.fa.pac",
+                                "mouse_reference.fa.sa"
+                            ],
+                            [
+                                "genes.gtf.gz"
+                            ],
+                            "reference.json",
+                            [
+                                "motifs.pfm",
+                                "transcripts.bed",
+                                "tss.bed"
+                            ],
+                            [
+                                "Genome",
+                                "SA",
+                                "SAindex",
+                                "chrLength.txt",
+                                "chrName.txt",
+                                "chrNameLength.txt",
+                                "chrStart.txt",
+                                "exonGeTrInfo.tab",
+                                "exonInfo.tab",
+                                "geneInfo.tab",
+                                "genomeParameters.txt",
+                                "sjdbInfo.txt",
+                                "sjdbList.fromGTF.out.tab",
+                                "sjdbList.out.tab",
+                                "transcriptInfo.tab"
+                            ]
+                        ]
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T13:33:35.746158364",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
+    "mouse - multiome - existing reference": {
+        "content": [
+            {
+                "libraries": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test_lib.csv"
+                    ]
+                ],
+                "matrices_filtered": [
+                    [
+                        {
+                            "id": "test",
+                            "input_type": "filtered",
+                            "single_end": false
+                        },
+                        [
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz:md5,9a315f46dbf99b9120527df78fd7e081",
+                            "matrix.mtx.gz:md5,2304085aaac98027cf9241a3b2593760"
+                        ]
+                    ]
+                ],
+                "matrices_raw": [
+                    [
+                        {
+                            "id": "test",
+                            "input_type": "raw",
+                            "single_end": false
+                        },
+                        [
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz:md5,9a315f46dbf99b9120527df78fd7e081",
+                            "matrix.mtx.gz:md5,743fc9d85f85cd2e5a40654d3ae2e3e4"
+                        ]
+                    ]
+                ],
+                "outs": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        [
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "lsa_components.csv",
+                            "lsa_dispersion.csv",
+                            "lsa_features_selected.csv",
+                            "lsa_projection.csv",
+                            "lsa_variance.csv",
+                            "tsne_projection.csv",
+                            "umap_projection.csv",
+                            "pca_components.csv",
+                            "pca_dispersion.csv",
+                            "pca_features_selected.csv",
+                            "pca_projection.csv",
+                            "pca_variance.csv",
+                            "tsne_projection.csv",
+                            "umap_projection.csv",
+                            "feature_linkage.bedpe",
+                            "feature_linkage_matrix.h5",
+                            "atac_cut_sites.bigwig",
+                            "atac_fragments.tsv.gz",
+                            "atac_fragments.tsv.gz.tbi",
+                            "atac_peak_annotation.tsv",
+                            "atac_peaks.bed",
+                            "atac_possorted_bam.bam",
+                            "atac_possorted_bam.bam.bai",
+                            "cloupe.cloupe",
+                            "filtered_feature_bc_matrix.h5",
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz",
+                            "matrix.mtx.gz",
+                            "gex_molecule_info.h5",
+                            "gex_possorted_bam.bam",
+                            "gex_possorted_bam.bam.bai",
+                            "per_barcode_metrics.csv",
+                            "raw_feature_bc_matrix.h5",
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz",
+                            "matrix.mtx.gz",
+                            "summary.csv",
+                            "web_summary.html"
+                        ]
+                    ]
+                ],
+                "reference": [
+                    [
+                        {
+                            "id": "mouse"
+                        },
+                        [
+                            [
+                                "genome.fa",
+                                "genome.fa.amb",
+                                "genome.fa.ann",
+                                "genome.fa.bwt",
+                                "genome.fa.fai",
+                                "genome.fa.pac",
+                                "genome.fa.sa"
+                            ],
+                            [
+                                "genes.gtf.gz"
+                            ],
+                            "reference.json",
+                            [
+                                "transcripts.bed",
+                                "tss.bed"
+                            ],
+                            [
+                                "Genome",
+                                "SA",
+                                "SAindex",
+                                "chrLength.txt",
+                                "chrName.txt",
+                                "chrNameLength.txt",
+                                "chrStart.txt",
+                                "exonGeTrInfo.tab",
+                                "exonInfo.tab",
+                                "geneInfo.tab",
+                                "genomeParameters.txt",
+                                "sjdbInfo.txt",
+                                "sjdbList.fromGTF.out.tab",
+                                "sjdbList.out.tab",
+                                "transcriptInfo.tab"
+                            ]
+                        ]
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T14:07:10.202271469",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
+    "mouse - multiome - build reference": {
+        "content": [
+            {
+                "libraries": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test_lib.csv"
+                    ]
+                ],
+                "matrices_filtered": [
+                    [
+                        {
+                            "id": "test",
+                            "input_type": "filtered",
+                            "single_end": false
+                        },
+                        [
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz:md5,9a315f46dbf99b9120527df78fd7e081",
+                            "matrix.mtx.gz:md5,2304085aaac98027cf9241a3b2593760"
+                        ]
+                    ]
+                ],
+                "matrices_raw": [
+                    [
+                        {
+                            "id": "test",
+                            "input_type": "raw",
+                            "single_end": false
+                        },
+                        [
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz:md5,9a315f46dbf99b9120527df78fd7e081",
+                            "matrix.mtx.gz:md5,743fc9d85f85cd2e5a40654d3ae2e3e4"
+                        ]
+                    ]
+                ],
+                "outs": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        [
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "clusters.csv",
+                            "differential_accessibility.csv",
+                            "differential_expression.csv",
+                            "lsa_components.csv",
+                            "lsa_dispersion.csv",
+                            "lsa_features_selected.csv",
+                            "lsa_projection.csv",
+                            "lsa_variance.csv",
+                            "tsne_projection.csv",
+                            "umap_projection.csv",
+                            "pca_components.csv",
+                            "pca_dispersion.csv",
+                            "pca_features_selected.csv",
+                            "pca_projection.csv",
+                            "pca_variance.csv",
+                            "tsne_projection.csv",
+                            "umap_projection.csv",
+                            "feature_linkage.bedpe",
+                            "feature_linkage_matrix.h5",
+                            "atac_cut_sites.bigwig",
+                            "atac_fragments.tsv.gz",
+                            "atac_fragments.tsv.gz.tbi",
+                            "atac_peak_annotation.tsv",
+                            "atac_peaks.bed",
+                            "atac_possorted_bam.bam",
+                            "atac_possorted_bam.bam.bai",
+                            "cloupe.cloupe",
+                            "filtered_feature_bc_matrix.h5",
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz",
+                            "matrix.mtx.gz",
+                            "gex_molecule_info.h5",
+                            "gex_possorted_bam.bam",
+                            "gex_possorted_bam.bam.bai",
+                            "per_barcode_metrics.csv",
+                            "raw_feature_bc_matrix.h5",
+                            "barcodes.tsv.gz",
+                            "features.tsv.gz",
+                            "matrix.mtx.gz",
+                            "summary.csv",
+                            "web_summary.html"
+                        ]
+                    ]
+                ],
+                "reference": [
+                    [
+                        {
+                            "id": "mouse"
+                        },
+                        [
+                            [
+                                "genome.fa",
+                                "genome.fa.amb",
+                                "genome.fa.ann",
+                                "genome.fa.bwt",
+                                "genome.fa.fai",
+                                "genome.fa.pac",
+                                "genome.fa.sa"
+                            ],
+                            [
+                                "genes.gtf.gz"
+                            ],
+                            "reference.json",
+                            [
+                                "transcripts.bed",
+                                "tss.bed"
+                            ],
+                            [
+                                "Genome",
+                                "SA",
+                                "SAindex",
+                                "chrLength.txt",
+                                "chrName.txt",
+                                "chrNameLength.txt",
+                                "chrStart.txt",
+                                "exonGeTrInfo.tab",
+                                "exonInfo.tab",
+                                "geneInfo.tab",
+                                "genomeParameters.txt",
+                                "sjdbInfo.txt",
+                                "sjdbList.fromGTF.out.tab",
+                                "sjdbList.out.tab",
+                                "transcriptInfo.tab"
+                            ]
+                        ]
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T13:56:50.172778159",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
+    "mouse - multiome - build reference - stub": {
+        "content": [
+            {
+                "libraries": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "test_lib.csv"
+                    ]
+                ],
+                "matrices_filtered": [
+                    [
+                        {
+                            "id": "test",
+                            "input_type": "filtered",
+                            "single_end": false
+                        },
+                        [
+                            
+                        ]
+                    ]
+                ],
+                "matrices_raw": [
+                    [
+                        {
+                            "id": "test",
+                            "input_type": "raw",
+                            "single_end": false
+                        },
+                        [
+                            
+                        ]
+                    ]
+                ],
+                "outs": [
+                    [
+                        {
+                            "id": "test",
+                            "single_end": false
+                        },
+                        "fake_file.txt"
+                    ]
+                ],
+                "reference": [
+                    [
+                        {
+                            "id": "mouse"
+                        },
+                        [
+                            [
+                                "mouse_reference.fa.",
+                                "mouse_reference.fa.amb",
+                                "mouse_reference.fa.ann",
+                                "mouse_reference.fa.bwt",
+                                "mouse_reference.fa.fai",
+                                "mouse_reference.fa.pac",
+                                "mouse_reference.fa.sa"
+                            ],
+                            [
+                                "genes.gtf.gz"
+                            ],
+                            "reference.json",
+                            [
+                                "motifs.pfm",
+                                "transcripts.bed",
+                                "tss.bed"
+                            ],
+                            [
+                                "Genome",
+                                "SA",
+                                "SAindex",
+                                "chrLength.txt",
+                                "chrName.txt",
+                                "chrNameLength.txt",
+                                "chrStart.txt",
+                                "exonGeTrInfo.tab",
+                                "exonInfo.tab",
+                                "geneInfo.tab",
+                                "genomeParameters.txt",
+                                "sjdbInfo.txt",
+                                "sjdbList.fromGTF.out.tab",
+                                "sjdbList.out.tab",
+                                "transcriptInfo.tab"
+                            ]
+                        ]
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-15T13:33:23.37236039",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    }
+}

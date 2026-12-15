@@ -1,0 +1,168 @@
+nextflow_workflow {
+    name "Test Subworkflow FASTQ_ALIGN_CELLRANGERARC"
+    script "../main.nf"
+    workflow "FASTQ_ALIGN_CELLRANGERARC"
+    config "./nextflow.config"
+
+    tag "subworkflows"
+    tag "subworkflows_nfcore"
+    tag "subworkflows/fastq_align_cellrangerarc"
+    tag "cellrangerarc"
+    tag "cellrangerarc/mkgtf"
+    tag "cellrangerarc/mkref"
+    tag "cellrangerarc/count"
+
+    def chr19_fasta
+    def chr19_gtf
+    setup {
+        def testdata = System.getenv('NXF_MODULES_TESTDATA_BASE') ?: 'https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/'
+        chr19_fasta = extract(testdata + 'genomics/mus_musculus/genome/chr19.fa.gz', path: 'chr19.fa')
+        chr19_gtf = extract(testdata + 'genomics/mus_musculus/genome/chr19.filtered.gtf.gz', path: 'chr19.filtered.gtf')
+    }
+
+    test("mouse - multiome - build reference") {
+        tag "real"
+        when {
+            workflow {
+                """
+                reads = [
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907480_chr19_sub_S1_L001_R1_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907480_chr19_sub_S1_L001_R2_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907481_chr19_sub_S1_L001_R1_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907481_chr19_sub_S1_L001_R2_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907481_chr19_sub_S1_L001_I2_001.fastq.gz', checkIfExists: true)
+                ]
+                input[0] = channel.of([[id: 'test', single_end: false], ['gex', 'atac'], ['SRR18907480_chr19_sub', 'SRR18907481_chr19_sub'], reads])
+                input[1] = [[id: 'mouse'], file('${chr19_fasta}', checkIfExists: true)]
+                input[2] = [[id: 'mouse'], file('${chr19_gtf}', checkIfExists: true)]
+                input[3] = []
+                input[4] = []
+                input[5] = []
+                """
+            }
+        }
+        then {
+            assert workflow.success
+            assertAll(
+                { assert snapshot(
+                    sanitizeOutput(workflow.out, unstableKeys: ["outs", "reference", "libraries"], unstablePatterns: ["**/barcodes.tsv.gz"])
+                ).match() }
+            )
+        }
+    }
+
+    test("mouse - multiome - existing reference") {
+        tag "real"
+        setup {
+            run("CELLRANGERARC_MKREF") {
+                script "modules/nf-core/cellrangerarc/mkref/main.nf"
+                process {
+                    """
+                    input[0] = [[id: 'mouse'], file('${chr19_fasta}'), file('${chr19_gtf}'), [], []]
+                    """
+                }
+            }
+        }
+        when {
+            workflow {
+                """
+                reads = [
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907480_chr19_sub_S1_L001_R1_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907480_chr19_sub_S1_L001_R2_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907481_chr19_sub_S1_L001_R1_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907481_chr19_sub_S1_L001_R2_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907481_chr19_sub_S1_L001_I2_001.fastq.gz', checkIfExists: true)
+                ]
+                input[0] = channel.of([[id: 'test', single_end: false], ['gex', 'atac'], ['SRR18907480_chr19_sub', 'SRR18907481_chr19_sub'], reads])
+                input[1] = []
+                input[2] = []
+                input[3] = CELLRANGERARC_MKREF.out.reference.first()
+                input[4] = []
+                input[5] = []
+                """
+            }
+        }
+        then {
+            assert workflow.success
+            assertAll(
+                { assert snapshot(
+                    sanitizeOutput(workflow.out, unstableKeys: ["outs", "reference", "libraries"], unstablePatterns: ["**/barcodes.tsv.gz"])
+                ).match() }
+            )
+        }
+    }
+
+    test("mouse - multiome - build reference - stub") {
+        tag "stub"
+        options "-stub"
+        when {
+            workflow {
+                """
+                reads = [
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907480_chr19_sub_S1_L001_R1_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907480_chr19_sub_S1_L001_R2_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907481_chr19_sub_S1_L001_R1_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907481_chr19_sub_S1_L001_R2_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907481_chr19_sub_S1_L001_I2_001.fastq.gz', checkIfExists: true)
+                ]
+                input[0] = channel.of([[id: 'test', single_end: false], ['gex', 'atac'], ['SRR18907480_chr19_sub', 'SRR18907481_chr19_sub'], reads])
+                input[1] = [[id: 'mouse'], file('${chr19_fasta}', checkIfExists: true)]
+                input[2] = [[id: 'mouse'], file('${chr19_gtf}', checkIfExists: true)]
+                input[3] = []
+                input[4] = []
+                input[5] = []
+                """
+            }
+        }
+        then {
+            assert workflow.success
+            assertAll(
+                { assert snapshot(
+                    sanitizeOutput(workflow.out, unstableKeys: ["outs", "reference", "libraries"], unstablePatterns: ["**/barcodes.tsv.gz"])
+                ).match() }
+            )
+        }
+    }
+
+    test("mouse - multiome - existing reference - stub") {
+        tag "stub"
+        options "-stub"
+        setup {
+            run("CELLRANGERARC_MKREF") {
+                script "modules/nf-core/cellrangerarc/mkref/main.nf"
+                process {
+                    """
+                    input[0] = [[id: 'mouse'], file('${chr19_fasta}'), file('${chr19_gtf}'), [], []]
+                    """
+                }
+            }
+        }
+        when {
+            workflow {
+                """
+                reads = [
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907480_chr19_sub_S1_L001_R1_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907480_chr19_sub_S1_L001_R2_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907481_chr19_sub_S1_L001_R1_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907481_chr19_sub_S1_L001_R2_001.fastq.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/mus_musculus/illumina/10xgenomics/multiome/SRR18907481_chr19_sub_S1_L001_I2_001.fastq.gz', checkIfExists: true)
+                ]
+                input[0] = channel.of([[id: 'test', single_end: false], ['gex', 'atac'], ['SRR18907480_chr19_sub', 'SRR18907481_chr19_sub'], reads])
+                input[1] = []
+                input[2] = []
+                input[3] = CELLRANGERARC_MKREF.out.reference.first()
+                input[4] = []
+                input[5] = []
+                """
+            }
+        }
+        then {
+            assert workflow.success
+            assertAll(
+                { assert snapshot(
+                    sanitizeOutput(workflow.out, unstableKeys: ["outs", "reference", "libraries"], unstablePatterns: ["**/barcodes.tsv.gz"])
+                ).match() }
+            )
+        }
+    }
+}

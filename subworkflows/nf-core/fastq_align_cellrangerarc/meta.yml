@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: fastq_align_cellrangerarc
+description: Build or reuse references and quantify single-cell reads with Cell Ranger ARC.
+keywords:
+  - alignment
+  - single-cell
+  - quantification
+  - cellrangerarc
+components:
+  - cellrangerarc/mkgtf
+  - cellrangerarc/mkref
+  - cellrangerarc/count
+input:
+  - ch_reads:
+      description: "Multiome FASTQs. Structure: [ val(meta), val(library_types), val(sample_names), path(reads)
+        ]. Library types and sample names correspond to the GEX and ATAC libraries."
+  - fasta:
+      description: Reference FASTA tuple [ val(meta), path(fasta) ], or [] when an existing reference is supplied.
+  - gtf:
+      description: Reference annotation tuple [ val(meta), path(gtf) ], or [] when an existing reference is supplied.
+  - reference:
+      description: Existing reference tuple [ val(meta), path(reference) ], as a value or singleton channel. Use
+        [] to filter the GTF and build a reference.
+  - motifs:
+      description: Optional motif file, or [].
+  - reference_config:
+      description: Optional ARC reference configuration file, or []. Paths in the configuration must match the staged
+        input names. The genome name must match the CELLRANGERARC_MKREF output prefix.
+output:
+  - outs:
+      description: "Cell Ranger output files. Structure: [ val(meta), path(outs) ]."
+  - matrices_raw:
+      description: "Raw matrix files with input_type set to raw. Structure: [ val(meta), path(matrices) ]."
+  - matrices_filtered:
+      description: "Filtered matrix files with input_type set to filtered. Structure: [ val(meta), path(matrices)
+        ]."
+  - reference:
+      description: "Reused or generated reference. Structure: [ val(meta), path(reference) ]."
+  - libraries:
+      description: "Generated library CSV. Structure: [ val(meta), path(libraries) ]."
+authors:
+  - "@atrigila"
+maintainers:
+  - "@atrigila"
